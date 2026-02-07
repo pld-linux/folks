@@ -15,12 +15,12 @@
 Summary:	GObject contact aggregation library
 Summary(pl.UTF-8):	Biblioteka GObject do agregowania kontaktów
 Name:		folks
-Version:	0.15.9
-Release:	3
+Version:	0.15.12
+Release:	1
 License:	LGPL v2.1+
 Group:		Libraries
 Source0:	https://download.gnome.org/sources/folks/0.15/%{name}-%{version}.tar.xz
-# Source0-md5:	e297a1fa21839522777be991782f9543
+# Source0-md5:	f1c82f88fd54c3d6439d069c2277565c
 Patch0:		%{name}-meson.patch
 URL:		https://wiki.gnome.org/Projects/Folks
 BuildRequires:	dbus-devel
@@ -30,7 +30,7 @@ BuildRequires:	dbus-devel
 BuildRequires:	evolution-data-server-devel >= 3.38
 %endif
 BuildRequires:	gettext-tools
-BuildRequires:	glib2-devel >= 1:2.58
+BuildRequires:	glib2-devel >= 1:2.80
 BuildRequires:	gobject-introspection-devel >= 1.30.0
 BuildRequires:	libgee-devel >= 0.8.4
 BuildRequires:	libxml2-devel >= 2.0
@@ -61,7 +61,7 @@ BuildRequires:	xz
 %if %{with bluez} || %{with evolution} || %{with ofono}
 Requires:	evolution-data-server-libs >= 3.38
 %endif
-Requires:	glib2 >= 1:2.58
+Requires:	glib2 >= 1:2.80
 Requires:	libgee >= 0.8.4
 %{?with_telepathy:Requires:	telepathy-glib >= 0.19.9}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -86,7 +86,7 @@ Requires:	%{name} = %{version}-%{release}
 %if %{with bluez} || %{with evolution} || %{with ofono}
 Requires:	evolution-data-server-devel >= 3.38
 %endif
-Requires:	glib2-devel >= 1:2.58
+Requires:	glib2-devel >= 1:2.80
 Requires:	libgee-devel >= 0.8.4
 %{?with_telepathy:Requires:	telepathy-glib-devel >= 0.19.9}
 
@@ -152,60 +152,60 @@ rm -rf $RPM_BUILD_ROOT
 %doc AUTHORS NEWS README.md
 %attr(755,root,root) %{_bindir}/folks-import
 %attr(755,root,root) %{_bindir}/folks-inspect
-%attr(755,root,root) %{_libdir}/libfolks.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libfolks.so.26
-%attr(755,root,root) %{_libdir}/libfolks-dummy.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libfolks-dummy.so.26
+%{_libdir}/libfolks.so.*.*.*
+%ghost %{_libdir}/libfolks.so.26
+%{_libdir}/libfolks-dummy.so.*.*.*
+%ghost %{_libdir}/libfolks-dummy.so.26
 %{_libdir}/girepository-1.0/Folks-0.7.typelib
 %{_libdir}/girepository-1.0/FolksDummy-0.7.typelib
 %dir %{_libdir}/folks
 %dir %{_libdir}/folks/%{abiver}
 %dir %{_libdir}/folks/%{abiver}/backends
 %dir %{_libdir}/folks/%{abiver}/backends/dummy
-%attr(755,root,root) %{_libdir}/folks/%{abiver}/backends/dummy/dummy.so
+%{_libdir}/folks/%{abiver}/backends/dummy/dummy.so
 %dir %{_libdir}/folks/%{abiver}/backends/key-file
-%attr(755,root,root) %{_libdir}/folks/%{abiver}/backends/key-file/key-file.so
+%{_libdir}/folks/%{abiver}/backends/key-file/key-file.so
 %if %{with bluez}
 %dir %{_libdir}/folks/%{abiver}/backends/bluez
-%attr(755,root,root) %{_libdir}/folks/%{abiver}/backends/bluez/bluez.so
+%{_libdir}/folks/%{abiver}/backends/bluez/bluez.so
 %endif
 %if %{with ofono}
 %dir %{_libdir}/folks/%{abiver}/backends/ofono
-%attr(755,root,root) %{_libdir}/folks/%{abiver}/backends/ofono/ofono.so
+%{_libdir}/folks/%{abiver}/backends/ofono/ofono.so
 %endif
 %if %{with evolution}
-%attr(755,root,root) %{_libdir}/libfolks-eds.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libfolks-eds.so.26
+%{_libdir}/libfolks-eds.so.*.*.*
+%ghost %{_libdir}/libfolks-eds.so.26
 %{_libdir}/girepository-1.0/FolksEds-0.7.typelib
 %dir %{_libdir}/folks/%{abiver}/backends/eds
 %attr(755,root,root) %{_libdir}/folks/%{abiver}/backends/eds/eds.so
 %endif
 %if %{with telepathy}
-%attr(755,root,root) %{_libdir}/libfolks-telepathy.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libfolks-telepathy.so.26
+%{_libdir}/libfolks-telepathy.so.*.*.*
+%ghost %{_libdir}/libfolks-telepathy.so.26
 %{_libdir}/girepository-1.0/FolksTelepathy-0.7.typelib
 %dir %{_libdir}/folks/%{abiver}/backends/telepathy
-%attr(755,root,root) %{_libdir}/folks/%{abiver}/backends/telepathy/telepathy.so
+%{_libdir}/folks/%{abiver}/backends/telepathy/telepathy.so
 %endif
 %{_datadir}/GConf/gsettings/folks.convert
 %{_datadir}/glib-2.0/schemas/org.freedesktop.folks.gschema.xml
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libfolks.so
-%attr(755,root,root) %{_libdir}/libfolks-dummy.so
+%{_libdir}/libfolks.so
+%{_libdir}/libfolks-dummy.so
 %{_datadir}/gir-1.0/Folks-0.7.gir
 %{_datadir}/gir-1.0/FolksDummy-0.7.gir
 %{_includedir}/folks
 %{_pkgconfigdir}/folks.pc
 %{_pkgconfigdir}/folks-dummy.pc
 %if %{with evolution}
-%attr(755,root,root) %{_libdir}/libfolks-eds.so
+%{_libdir}/libfolks-eds.so
 %{_datadir}/gir-1.0/FolksEds-0.7.gir
 %{_pkgconfigdir}/folks-eds.pc
 %endif
 %if %{with telepathy}
-%attr(755,root,root) %{_libdir}/libfolks-telepathy.so
+%{_libdir}/libfolks-telepathy.so
 %{_datadir}/gir-1.0/FolksTelepathy-0.7.gir
 %{_pkgconfigdir}/folks-telepathy.pc
 %endif
