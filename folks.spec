@@ -59,11 +59,11 @@ BuildRequires:	vala-libgee >= 0.8.4
 BuildRequires:	xz
 %{?with_zeitgeist:BuildRequires:	zeitgeist-devel >= 0.9.14}
 %if %{with bluez} || %{with evolution} || %{with ofono}
-Requires:	evolution-data-server-libs >= 3.38
+Requires:	evolution-data-server-libs%{?_isa} >= 3.38
 %endif
-Requires:	glib2 >= 1:2.80
-Requires:	libgee >= 0.8.4
-%{?with_telepathy:Requires:	telepathy-glib >= 0.19.9}
+Requires:	glib2%{?_isa} >= 1:2.80
+Requires:	libgee%{?_isa} >= 0.8.4
+%{?with_telepathy:Requires:	telepathy-glib%{?_isa} >= 0.19.9}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %define		abiver	26
@@ -84,11 +84,11 @@ Summary(pl.UTF-8):	Pliki programistyczne bibliotek folks
 Group:		Development/Libraries
 Requires:	%{name} = %{version}-%{release}
 %if %{with bluez} || %{with evolution} || %{with ofono}
-Requires:	evolution-data-server-devel >= 3.38
+Requires:	evolution-data-server-devel%{?_isa} >= 3.38
 %endif
-Requires:	glib2-devel >= 1:2.80
-Requires:	libgee-devel >= 0.8.4
-%{?with_telepathy:Requires:	telepathy-glib-devel >= 0.19.9}
+Requires:	glib2-devel%{?_isa} >= 1:2.80
+Requires:	libgee-devel%{?_isa} >= 0.8.4
+%{?with_telepathy:Requires:	telepathy-glib-devel%{?_isa} >= 0.19.9}
 
 %description devel
 Development files for folks libraries.
@@ -178,7 +178,7 @@ rm -rf $RPM_BUILD_ROOT
 %ghost %{_libdir}/libfolks-eds.so.26
 %{_libdir}/girepository-1.0/FolksEds-0.7.typelib
 %dir %{_libdir}/folks/%{abiver}/backends/eds
-%attr(755,root,root) %{_libdir}/folks/%{abiver}/backends/eds/eds.so
+%{_libdir}/folks/%{abiver}/backends/eds/eds.so
 %endif
 %if %{with telepathy}
 %{_libdir}/libfolks-telepathy.so.*.*.*
